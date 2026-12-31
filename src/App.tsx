@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
+import AuthGate from "./AuthGate";
 import { Activity, Bot, BriefcaseBusiness, ChevronRight, CircleHelp, Command, FolderKanban, Gauge, LayoutDashboard, MessageSquare, Plus, Search, Settings2, ShieldCheck, Sparkles, Users, X } from "lucide-react";
 import { agents, statusLabels, type Agent, type AgentStatus } from "./data/agents";
 const nav=[{label:"Escritório",icon:LayoutDashboard},{label:"Equipe",icon:Users},{label:"Projetos",icon:FolderKanban},{label:"Atividades",icon:Activity}];
 const statusClass:Record<AgentStatus,string>={working:"working",idle:"idle",review:"review",offline:"offline"};
 function PixelWorker({agent,large=false}:{agent:Agent;large?:boolean}){return <div className={"worker-wrap "+(large?"large":"")} style={{"--agent":agent.color} as React.CSSProperties}><div className="worker-shadow"/><div className="worker"><i className="hair"/><i className="eye left"/><i className="eye right"/><i className="mouth"/><i className="body"/><i className="arm left"/><i className="arm right"/><i className="leg left"/><i className="leg right"/></div></div>}
-export default function App(){
+function OfficeDashboard(){
  const [selected,setSelected]=useState<Agent|null>(agents[0]);const [filter,setFilter]=useState("Todos");const [query,setQuery]=useState("");const [page,setPage]=useState("Escritório");const [workspace,setWorkspace]=useState("LinkPro Marketing");const [showTask,setShowTask]=useState(false);
  const visible=useMemo(()=>agents.filter(a=>(filter==="Todos"||statusLabels[a.status]===filter)&&(`${a.name} ${a.role} ${a.specialty}`.toLowerCase().includes(query.toLowerCase()))),[filter,query]);
  const counts={working:agents.filter(a=>a.status==="working").length,review:agents.filter(a=>a.status==="review").length,idle:agents.filter(a=>a.status==="idle").length};
@@ -29,3 +30,5 @@ export default function App(){
  {showTask&&<div className="modal-backdrop" onClick={()=>setShowTask(false)}><div className="task-modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><div className="eyebrow">CENTRAL DE COMANDO</div><h2>Preparar nova tarefa</h2></div><button className="icon-button" onClick={()=>setShowTask(false)}><X size={18}/></button></div><p>Prévia do formulário de tarefas. A distribuição e execução por IA serão implementadas na próxima etapa.</p><label>PROJETO</label><select value={workspace} onChange={e=>setWorkspace(e.target.value)}><option>LinkPro Marketing</option><option>Projetos independentes</option></select><label>DESCRIÇÃO DA TAREFA</label><textarea placeholder="Ex.: Pesquise pousadas em Salvador que precisam modernizar seus sites..."/><div className="modal-foot"><span><Bot size={15}/> Diretor + especialistas</span><button className="primary-button" onClick={()=>setShowTask(false)}>Fechar prévia <ChevronRight size={16}/></button></div></div></div>}
  </div>
 }
+
+export default function App(){ return <AuthGate><OfficeDashboard /></AuthGate>; }
