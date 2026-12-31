@@ -91,8 +91,9 @@ create index approvals_org_status_idx on public.approvals(organization_id,status
 
 create or replace function public.is_org_member(target_org uuid)
 returns boolean
-language sql stable security invoker
+language sql stable security definer
 set search_path = ''
+set row_security = off
 as $$
   select exists (
     select 1 from public.memberships m
@@ -102,8 +103,9 @@ $$;
 
 create or replace function public.is_org_admin(target_org uuid)
 returns boolean
-language sql stable security invoker
+language sql stable security definer
 set search_path = ''
+set row_security = off
 as $$
   select exists (
     select 1 from public.memberships m
@@ -153,7 +155,7 @@ create policy "members can create tasks" on public.tasks
 for insert to authenticated with check (
   public.is_org_member(organization_id)
   and created_by = (select auth.uid())
-  and exists (select 1 from public.projects p where p.id = project_id and p.organization_id = organization_id)
+  and exists (select 1 from public.projects p where p.id = tasks.project_id and p.organization_id = tasks.organization_id)
 );
 
 create policy "admins can update tasks" on public.tasks
