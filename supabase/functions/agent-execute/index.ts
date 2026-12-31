@@ -77,7 +77,7 @@ Deno.serve(async (req: Request) => {
       method: "POST",
       headers: { "Authorization": `Bearer ${openAiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "gpt-6.3-astra",
+        model: "gpt-6-luna",
         input: prompt,
         store: false,
         max_output_tokens: 2200,
@@ -92,7 +92,7 @@ Deno.serve(async (req: Request) => {
 
     const { error: updateError } = await db.from("tasks").update({
       status: "completed",
-      result: { text: outputText, provider: "openai", model: "gpt-6.3-astra", response_id: aiJson.id },
+      result: { text: outputText, provider: "openai", model: "gpt-6-luna", response_id: aiJson.id },
       finished_at: new Date().toISOString(),
     }).eq("id", task.id).eq("organization_id", organization_id);
     if (updateError) throw new Error("A resposta foi gerada, mas não foi possível salvar o resultado: " + updateError.message);
