@@ -46,3 +46,25 @@
 @keyframes screen-pulse{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes room-live{0%,100%{opacity:.35;scale:.8}50%{opacity:1;scale:1.2}}
 @media(prefers-reduced-motion:reduce){.desk .worker-wrap,.desk .worker .arm,.desk .worker .leg,.desk .monitor span,.room:before{animation:none!important}.worker{animation:none!important}}
+
+
+/* Cenas de colaboração entre agentes no piso do escritório */
+.collaboration-floor{background:#202c35;border-top:1px solid #6f7865;padding:11px 13px 13px}
+.collab-heading{display:flex;align-items:center;gap:8px;color:#dce88c;font:9px 'DM Mono';letter-spacing:1px;margin-bottom:9px}
+.collab-heading small{margin-left:auto;color:#879a9a;font-size:7px;letter-spacing:.7px}
+.collab-live-dot{width:6px;height:6px;border-radius:50%;background:#a8db78;box-shadow:0 0 8px #a8db78;animation:room-live 1.5s infinite}
+.collab-scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.collab-scene{min-width:0;display:flex;align-items:center;gap:9px;padding:8px;background:#293943;border:1px solid #42524e;border-radius:7px;position:relative;overflow:hidden}
+.collab-people{display:flex;align-items:center;gap:3px;flex:none}
+.collab-people .worker-wrap{width:27px;height:31px;animation:collab-bob 1.6s ease-in-out infinite}
+.collab-people .worker-wrap:nth-child(3){animation-delay:-.8s}
+.collab-people .worker{transform:scale(.78);transform-origin:top left}
+.collab-arrow{font:12px 'DM Mono';color:#d7e979;animation:arrow-glow 1.3s ease-in-out infinite alternate}
+.collab-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.collab-copy b{font-size:9px;color:#edf0d7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collab-copy span{font-size:8px;line-height:1.35;color:#aebdb8}
+.collab-status{position:absolute;right:6px;bottom:4px;font:6px 'DM Mono';letter-spacing:.5px;color:#d9e87a;opacity:.8}
+@keyframes collab-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes arrow-glow{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
+@media(max-width:1050px){.collab-scenes{grid-template-columns:1fr}.collab-scene{min-height:54px}}
+@media(prefers-reduced-motion:reduce){.collab-people .worker-wrap,.collab-live-dot,.collab-arrow{animation:none!important}}
