@@ -22,7 +22,7 @@ npm run dev
 ```
 
 ## Variáveis do frontend
-- `VITE_SUPABASE_URL=https://blqtwfucfbpvosgldbde.supabase.co`
+- `VITE_SUPABASE_URL=https://yomxrkycgkizvtnsrldu.supabase.co`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`: use a chave publicável `sb_publishable_...` do Supabase.
 
 A chave publicável pode estar no frontend; as tabelas expostas estão protegidas por RLS. Nunca use a chave secreta do Supabase no navegador.
