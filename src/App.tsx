@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import AuthGate from "./AuthGate";
 import { Activity, Bot, BriefcaseBusiness, ChevronRight, CircleHelp, Command, FolderKanban, Gauge, LayoutDashboard, MessageSquare, Plus, Search, Settings2, ShieldCheck, Sparkles, Users, X } from "lucide-react";
 import { agents, statusLabels, type Agent, type AgentStatus } from "./data/agents";
