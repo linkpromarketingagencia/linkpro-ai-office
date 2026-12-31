@@ -1,52 +1,49 @@
 # LinkPro AI Office
 
-Protótipo do escritório virtual pixel art com 12 especialistas.
-
-## Estado atual
-
-Versão 0.1.0: protótipo visual. Os estados dos agentes são ilustrativos; nenhum agente executa tarefas de IA ainda.
+Escritório virtual pixel art da LinkPro Marketing, com 12 agentes especializados.
 
 ## Stack
-
 - React + TypeScript + Vite
-- Backend planejado: Supabase (Auth, Postgres, Realtime, Edge Functions)
-- IA via APIs configuradas no backend
-- Instalador futuro: desktop Windows, avaliando Tauri
+- Supabase Auth + Postgres + Row Level Security
+- Supabase Edge Functions
+- OpenAI Responses API (modelo econômico configurado: gpt-6-luna)
 
 ## Agentes
+Diretor, Espião (pesquisa), Estrategista, Copywriter, Editor de vídeo, Motion designer, Social media, Designer de carrossel, Designer de página, Gestor de tráfego, Comercial e Cara da TI.
 
-1. Diretor — coordenação
-2. Espião — pesquisa
-3. Estrategista — planejamento
-4. Copywriter — textos
-5. Editor de vídeo — audiovisual
-6. Motion designer — animações
-7. Social media — redes sociais
-8. Designer de carrossel — peças sociais
-9. Designer de página — sites e UX
-10. Gestor de tráfego — campanhas
-11. Comercial — prospecção
-12. Cara da TI — tecnologia
-
-## Instalação local
-
-Requer Node.js 20+.
+## Desenvolvimento local
+Requer Node.js 22+.
 
 ```bash
 npm install
+cp .env.example .env.local
+# preencha VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY
 npm run dev
-npm run build
 ```
 
-## Etapas seguintes
+## Variáveis do frontend
+- `VITE_SUPABASE_URL=https://blqtwfucfbpvosgldbde.supabase.co`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`: use a chave publicável `sb_publishable_...` do Supabase.
 
-1. Validar interface, navegação e visual pixel art.
-2. Autenticação, organizações e projetos isolados.
-3. Persistência de tarefas e eventos Realtime.
-4. Runtime de agentes, ferramentas e aprovações.
-5. Estados visuais ligados a telemetria real.
-6. Criar e testar o LinkPro AI Chip para Windows.
+A chave publicável pode estar no frontend; as tabelas expostas estão protegidas por RLS. Nunca use a chave secreta do Supabase no navegador.
 
-## Segurança
+## Segredo do backend
+No Supabase > Edge Functions > Secrets, configure `OPENAI_API_KEY`. Essa chave deve ficar somente no backend. Nunca coloque a chave OpenAI em `.env`, GitHub, navegador ou aplicativo desktop.
 
-O chip será um cliente autenticado, não um pacote de chaves de IA. Segredos ficam no backend; operações externas sensíveis exigem aprovação humana; dados são isolados por organização.
+## Banco e execução
+As migrações ficam em `supabase/migrations`. O cadastro cria um workspace e um projeto inicial através da RPC `create_workspace`. A função `agent-execute` valida sessão e associação ao workspace antes de chamar a OpenAI e gravar o resultado.
+
+## Publicação web
+Conecte este repositório ao Cloudflare Pages (ou outro host estático):
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Node version: `22`
+- Defina `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` nas variáveis de ambiente de produção e preview.
+
+## Segurança e limites
+- A chave OpenAI existe somente nos secrets das Edge Functions.
+- O frontend usa apenas chave publicável Supabase.
+- RLS isola os dados por organização.
+- A execução de tarefas requer usuário autenticado com papel owner/admin.
+- A função gera texto; não envia mensagens, publica anúncios nem executa ações externas.
+- O instalador desktop (LinkPro AI Chip) ainda precisa de empacotamento, assinatura e teste em Windows; não distribua um binário antes dessas etapas.
