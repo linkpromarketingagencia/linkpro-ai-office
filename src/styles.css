@@ -68,3 +68,31 @@
 @keyframes arrow-glow{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
 @media(max-width:1050px){.collab-scenes{grid-template-columns:1fr}.collab-scene{min-height:54px}}
 @media(prefers-reduced-motion:reduce){.collab-people .worker-wrap,.collab-live-dot,.collab-arrow{animation:none!important}}
+
+
+/* Animação discreta integrada aos postos originais */
+.room .desk{cursor:pointer}
+.room .desk .worker-wrap{animation:desk-idle 2.8s ease-in-out infinite}
+.room .desk:nth-child(2) .worker-wrap{animation-delay:-.9s}
+.room .desk:nth-child(3) .worker-wrap{animation-delay:-1.7s}
+.room .desk .worker{animation:desk-breathe 2.8s ease-in-out infinite}
+.room .desk .worker .arm.left{transform-origin: right 2px;animation:desk-type-left .48s ease-in-out infinite alternate}
+.room .desk .worker .arm.right{transform-origin: left 2px;animation:desk-type-right .54s ease-in-out infinite alternate}
+.room .desk .worker .leg.left{animation:desk-foot .8s ease-in-out infinite alternate}
+.room .desk .worker .leg.right{animation:desk-foot .8s ease-in-out -.4s infinite alternate}
+.room .desk .monitor span{animation:desk-screen 3s ease-in-out infinite}
+.room .desk:hover .worker-wrap{animation-play-state:paused;transform:translateY(-5px) scale(1.06)}
+.collab-scene{animation:collab-card 5s ease-in-out infinite}
+.collab-scene:nth-child(2){animation-delay:-1.6s}
+.collab-scene:nth-child(3){animation-delay:-3.2s}
+.collab-people .worker-wrap{animation:collab-turn 2.1s ease-in-out infinite}
+.collab-people .worker-wrap:nth-of-type(2){animation-delay:-1s}
+@keyframes desk-idle{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes desk-breathe{0%,100%{translate:0 0}50%{translate:0 -1px}}
+@keyframes desk-type-left{from{rotate:-15deg}to{rotate:19deg}}
+@keyframes desk-type-right{from{rotate:16deg}to{rotate:-20deg}}
+@keyframes desk-foot{from{translate:0 0}to{translate:0 1px}}
+@keyframes desk-screen{0%,100%{opacity:1}50%{opacity:.58}}
+@keyframes collab-card{0%,100%{border-color:#42524e}50%{border-color:#a6c86d}}
+@keyframes collab-turn{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){.room .desk .worker-wrap,.room .desk .worker,.room .desk .worker .arm,.room .desk .worker .leg,.room .desk .monitor span,.collab-scene,.collab-people .worker-wrap{animation:none!important}}
